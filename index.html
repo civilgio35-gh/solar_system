@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COSMOS LAB | 우주과학 홈페이지</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="nebula-overlay" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true"></span>
+        <span>COSMOS LAB</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">우주과학 홈</a></li>
+        <li><a href="solar-system.html">태양계</a></li>
+        <li><a href="solar-3d.html">태양계 3D</a></li>
+        <li><a href="#topics">핵심 이론</a></li>
+        <li><a href="#observatory">관측 데이터</a></li>
+      </ul>
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span>DEEP SPACE LIVE</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <!-- Left: Main Space Science Content -->
+    <main class="main-content">
+      <section class="hero" id="explore">
+        <div>
+          <span class="hero-eyebrow">SPACE SCIENCE ARCHIVE</span>
+          <h1>어둠 너머의 우주,<br />과학으로 탐구하다</h1>
+          <p>
+            블랙홀의 시공 왜곡부터 외계 행성의 대기 스펙트럼, 심우주 우주망원경의 최신 관측까지.
+            현대 우주과학의 핵심 원리를 탐험하고 오른쪽 사이드바의 문제 카드로 실력을 확인해 보세요.
+          </p>
+          <div class="hero-metrics">
+            <div class="metric-box">
+              <div class="metric-value">138억 년</div>
+              <div class="metric-label">우주의 나이</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-value">299,792 km/s</div>
+              <div class="metric-label">진공 중 빛의 속도</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-value">930억 광년</div>
+              <div class="metric-label">관측 가능한 우주 지름</div>
+            </div>
+          </div>
+        </div>
+        <div class="planet-stage" aria-hidden="true">
+          <div class="planet-orbit">
+            <div class="moon"></div>
+          </div>
+          <div class="planet"></div>
+          <div class="planet-ring"></div>
+        </div>
+      </section>
+
+      <section id="topics">
+        <div class="section-header">
+          <h2>우주과학 핵심 분야</h2>
+          <span>4 RESEARCH MODULES</span>
+        </div>
+        <div class="topics-grid">
+          <article class="topic-card">
+            <span class="topic-tag">천체물리</span>
+            <h3>블랙홀과 사건의 지평선</h3>
+            <p>
+              중력이 극도로 강해 빛조차 빠져나올 수 없는 시공간 영역입니다.
+              사건지평선망원경(EHT)은 M87 은하 중심의 초대질량 블랙홀 그림자를 인류 최초로 촬영했습니다.
+            </p>
+            <div class="topic-meta">
+              <span>GENERAL RELATIVITY</span>
+              <span>M87* / SGR A*</span>
+            </div>
+          </article>
+
+          <article class="topic-card">
+            <span class="topic-tag">우주망원경</span>
+            <h3>제임스 웹 적외선 관측</h3>
+            <p>
+              지구에서 약 150만 km 떨어진 라그랑주 L2 지점에서 적외선으로 우주를 관측합니다.
+              우주 팽창으로 적색편이된 초기 은하의 빛과 별의 탄생 영역을 선명하게 포착합니다.
+            </p>
+            <div class="topic-meta">
+              <span>LAGRANGE POINT L2</span>
+              <span>INFRARED</span>
+            </div>
+          </article>
+
+          <article class="topic-card">
+            <span class="topic-tag">행성과학</span>
+            <h3>외계 행성과 골디락스 존</h3>
+            <p>
+              모항성으로부터 액체 상태의 물이 존재할 수 있는 적정 거리를 생명 거주 가능 영역이라 부릅니다.
+              행성이 별 앞을 지나는 통과(Transit) 현상으로 대기 조성을 분석합니다.
+            </p>
+            <div class="topic-meta">
+              <span>EXOPLANETS</span>
+              <span>HABITABLE ZONE</span>
+            </div>
+          </article>
+
+          <article class="topic-card">
+            <span class="topic-tag">우주탐사</span>
+            <h3>심우주 탐사와 중력 도움</h3>
+            <p>
+              보이저 탐사선과 유로파 클리퍼 같은 심우주 탐사선은 행성의 공전 에너지를 빌리는
+              중력 도움(스윙바이) 항법을 활용해 최소한의 연료로 태양계 외곽까지 항해합니다.
+            </p>
+            <div class="topic-meta">
+              <span>GRAVITY ASSIST</span>
+              <span>INTERSTELLAR</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="observatory-panel" id="observatory">
+        <div class="section-header">
+          <h2>주요 우주 관측 &amp; 탐사 데이터</h2>
+          <span>TELEMETRY LOG</span>
+        </div>
+        <div class="data-rows">
+          <div class="data-item">
+            <div>
+              <strong>보이저 1호 (Voyager 1)</strong>
+              <small>성간 우주 공간 비행 중인 인류 최장거리 탐사선</small>
+            </div>
+            <span class="data-badge">~166 AU</span>
+          </div>
+          <div class="data-item">
+            <div>
+              <strong>우주배경복사 (CMB)</strong>
+              <small>빅뱅 약 38만 년 뒤 방출된 우주의 잔광 온도</small>
+            </div>
+            <span class="data-badge">2.725 K</span>
+          </div>
+          <div class="data-item">
+            <div>
+              <strong>프록시마 센타우리</strong>
+              <small>태양계에서 가장 가까운 이웃 항성까지의 거리</small>
+            </div>
+            <span class="data-badge">4.24 ly</span>
+          </div>
+          <div class="data-item">
+            <div>
+              <strong>국제우주정거장 (ISS)</strong>
+              <small>지구 저궤도에서 하루 약 16회 공전</small>
+            </div>
+            <span class="data-badge">~408 km</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Right Sidebar: Space Science Quiz Card Blocks -->
+    <aside class="quiz-sidebar" id="quiz-sidebar" aria-label="우주과학 문제 카드 사이드바">
+      <div class="sidebar-header">
+        <div class="sidebar-title-group">
+          <h2>우주과학 문제 카드</h2>
+          <p>보기를 선택해 바로 정답과 해설을 확인하세요</p>
+        </div>
+        <div class="score-box">
+          <div class="score-value" id="score-display">0 / 4 정답</div>
+          <button type="button" class="reset-btn" id="reset-quiz-btn">다시 풀기</button>
+        </div>
+      </div>
+
+      <div class="quiz-card-list" id="quiz-card-list">
+        <!-- Rendered by script -->
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <span>&copy; 2026 COSMOS LAB &mdash; 우주과학 탐구 포털</span>
+    <span>DARK COSMOS EDITION</span>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

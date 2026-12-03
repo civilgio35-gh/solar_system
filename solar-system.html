@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>태양계 탐사 | COSMOS LAB</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="nebula-overlay" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true"></span>
+        <span>COSMOS LAB</span>
+      </a>
+      <ul class="nav-links" role="navigation" aria-label="태양계 뷰 전환 메뉴">
+        <li><a href="index.html">우주과학 홈</a></li>
+        <li><a href="#all" class="nav-view-link active" data-view="all">태양계 전체</a></li>
+        <li><a href="#terrestrial" class="nav-view-link" data-view="terrestrial">지구형 행성</a></li>
+        <li><a href="#jovian" class="nav-view-link" data-view="jovian">목성형 행성</a></li>
+        <li><a href="solar-3d.html">태양계 3D</a></li>
+      </ul>
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span id="view-status-label">SOLAR SYSTEM · ALL</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-shell page-shell-single">
+    <!-- Switchable 2, 2, /1 Views -->
+    <div>
+      <!-- VIEW 1: 태양계 전체 (2, 2, /1) -->
+      <main class="solar-grid-221" id="view-all" data-solar-view="all">
+        <!-- Row 1 - Col 1 -->
+        <section class="solar-block solar-block-hero">
+          <span class="hero-eyebrow">SOLAR SYSTEM ARCHIVE</span>
+          <h1>태양을 공전하는<br />여덟 개의 행성</h1>
+          <p class="solar-block-desc">
+            약 46억 년 전 성운의 중력 붕괴로 탄생한 태양계는 중심 항성인 태양과
+            4개의 지구형 행성, 4개의 목성형 행성으로 구성됩니다.
+            상단 네비게이션에서 지구형·목성형 행성으로 이동해 각 행성 카드를 클릭하면 CSV 기반 문제 팝업이 열립니다.
+          </p>
+          <div class="solar-compact-metrics">
+            <div class="metric-box">
+              <div class="metric-value">46억 년</div>
+              <div class="metric-label">태양계 나이</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-value">8개</div>
+              <div class="metric-label">공식 행성</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-value">32문제</div>
+              <div class="metric-label">CSV 퀴즈 DB</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Row 1 - Col 2 -->
+        <section class="solar-block">
+          <div class="solar-block-head">
+            <h2>태양 &amp; 공전 궤도</h2>
+            <span class="solar-block-tag">CENTER STAR</span>
+          </div>
+          <div class="solar-stage" aria-hidden="true">
+            <div class="sun-core"></div>
+            <div class="solar-orbit o1"><span class="orbit-dot d1"></span></div>
+            <div class="solar-orbit o2"><span class="orbit-dot d2"></span></div>
+            <div class="solar-orbit o3"><span class="orbit-dot d3"></span></div>
+          </div>
+          <div class="sun-meta-row">
+            <div class="planet-stat">
+              <span>태양계 질량 비중</span>
+              <strong>99.86%</strong>
+            </div>
+            <div class="planet-stat">
+              <span>태양 광구 온도</span>
+              <strong>5,778 K</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- Row 2 - Col 1: 지구형 행성 요약 -->
+        <section class="solar-block">
+          <div class="solar-block-head">
+            <h2>지구형 행성</h2>
+            <span class="solar-block-tag">INNER · 4</span>
+          </div>
+          <div class="planet-mini-list">
+            <article class="planet-mini-item">
+              <div class="planet-orb orb-mercury" aria-hidden="true"></div>
+              <div class="planet-mini-info">
+                <div class="planet-mini-top"><strong>수성</strong><span>0.39 AU · 88일</span></div>
+                <p>대기가 거의 없어 일교차가 극심하며 충돌구가 많습니다.</p>
+              </div>
+            </article>
+            <article class="planet-mini-item">
+              <div class="planet-orb orb-venus" aria-hidden="true"></div>
+              <div class="planet-mini-info">
+                <div class="planet-mini-top"><strong>금성</strong><span>0.72 AU · 225일</span></div>
+                <p>두꺼운 이산화탄소 온실 효과와 역행 자전이 특징입니다.</p>
+              </div>
+            </article>
+            <article class="planet-mini-item">
+              <div class="planet-orb orb-earth" aria-hidden="true"></div>
+              <div class="planet-mini-info">
+                <div class="planet-mini-top"><strong>지구</strong><span>1.00 AU · 365일</span></div>
+                <p>액체 물과 대기를 갖춰 생명체가 번성하는 행성입니다.</p>
+              </div>
+            </article>
+            <article class="planet-mini-item">
+              <div class="planet-orb orb-mars" aria-hidden="true"></div>
+              <div class="planet-mini-info">
+                <div class="planet-mini-top"><strong>화성</strong><span>1.52 AU · 687일</span></div>
+                <p>산화철 토양과 태양계 최고봉 올림푸스 산이 존재합니다.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Row 2 - Col 2: 목성형 행성 요약 -->
+        <section class="solar-block">
+          <div class="solar-block-head">
+            <h2>목성형 행성</h2>
+            <span class="solar-block-tag">OUTER · 4</span>
+          </div>
+          <div class="planet-mini-list">
+            <article class="planet-mini-item">
+              <div class="planet-orb orb-jupiter" aria-hidden="true"></div>
+              <div class="planet-mini-info">
+                <div class="planet-mini-top"><strong>목성</strong><span>5.20 AU · 11.9년</span></div>
+                <p>태양계 최대 가스 행성으로 거대한 대적점 폭풍이 있습니다.</p>
+              </div>
+            </article>
+            <article class="planet-mini-item">
+              <div class="planet-orb orb-saturn" aria-hidden="true"></div>
+              <div class="planet-mini-info">
+                <div class="planet-mini-top"><strong>토성</strong><span>9.58 AU · 29.5년</span></div>
+                <p>웅장한 얼음 고리를 지니며 물보다 평균 밀도가 낮습니다.</p>
+              </div>
+            </article>
+            <article class="planet-mini-item">
+              <div class="planet-orb orb-uranus" aria-hidden="true"></div>
+              <div class="planet-mini-info">
+                <div class="planet-mini-top"><strong>천왕성</strong><span>19.2 AU · 84년</span></div>
+                <p>자전축이 98도 기울어져 누운 채 자전하는 청록색 행성입니다.</p>
+              </div>
+            </article>
+            <article class="planet-mini-item">
+              <div class="planet-orb orb-neptune" aria-hidden="true"></div>
+              <div class="planet-mini-info">
+                <div class="planet-mini-top"><strong>해왕성</strong><span>30.1 AU · 165년</span></div>
+                <p>태양계 최외곽 행성으로 초음속의 강력한 바람이 붑니다.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Row 3 - Full Width (/1) -->
+        <section class="solar-block solar-block-full">
+          <div class="solar-block-head">
+            <h2>태양계 소천체 &amp; 경계 영역</h2>
+            <span class="solar-block-tag">FULL-WIDTH · OUTER BOUNDARIES</span>
+          </div>
+          <div class="boundary-grid">
+            <article class="boundary-card">
+              <strong>소행성대</strong>
+              <p>화성과 목성 궤도 사이에 분포한 암석 천체 밀집 영역</p>
+              <span class="data-badge">2.2 ~ 3.2 AU</span>
+            </article>
+            <article class="boundary-card">
+              <strong>카이퍼 벨트</strong>
+              <p>해왕성 궤도 너머 얼음 천체와 명왕성이 위치한 영역</p>
+              <span class="data-badge">30 ~ 50 AU</span>
+            </article>
+            <article class="boundary-card">
+              <strong>태양권 계면</strong>
+              <p>태양풍의 영향력이 성간 물질과 균형을 이루는 경계</p>
+              <span class="data-badge">~120 AU</span>
+            </article>
+            <article class="boundary-card">
+              <strong>오르트 구름</strong>
+              <p>장주기 혜성의 기원으로 추정되는 태양계 최외곽 영역</p>
+              <span class="data-badge">~100,000 AU</span>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <!-- VIEW 2: 지구형 행성 전용 (2, 2, /1) -->
+      <section class="solar-grid-221 hidden" id="view-terrestrial" data-solar-view="terrestrial" aria-label="지구형 행성 상세">
+        <!-- Row 1 - Col 1: 수성 -->
+        <article
+          class="solar-block planet-clickable"
+          id="mercury-quiz-trigger"
+          data-quiz-set="mercury"
+          role="button"
+          tabindex="0"
+          aria-haspopup="dialog"
+          aria-controls="quiz-modal-backdrop"
+        >
+          <div class="planet-card-head">
+            <div class="planet-orb orb-mercury" aria-hidden="true"></div>
+            <div class="planet-title-wrap">
+              <h3>수성</h3>
+              <span class="planet-en">MERCURY · 1ST PLANET</span>
+            </div>
+            <span class="quiz-trigger-chip">태양계 문제 ↗</span>
+          </div>
+          <p class="solar-block-desc">
+            태양에 가장 가까운 암석 행성입니다. 대기가 거의 없어 낮에는 430℃, 밤에는 -180℃까지 떨어지며 표면에 수많은 운석 충돌구가 보존되어 있습니다.
+          </p>
+          <div class="planet-stats">
+            <div class="planet-stat"><span>평균 거리</span><strong>0.39 AU</strong></div>
+            <div class="planet-stat"><span>공전 주기</span><strong>88일</strong></div>
+            <div class="planet-stat"><span>위성 수</span><strong>0개</strong></div>
+            <div class="planet-stat"><span>평균 밀도</span><strong>5.43 g/cm³</strong></div>
+          </div>
+        </article>
+
+        <!-- Row 1 - Col 2: 금성 -->
+        <article
+          class="solar-block planet-clickable"
+          id="venus-quiz-trigger"
+          data-quiz-set="venus"
+          role="button"
+          tabindex="0"
+          aria-haspopup="dialog"
+          aria-controls="quiz-modal-backdrop"
+        >
+          <div class="planet-card-head">
+            <div class="planet-orb orb-venus" aria-hidden="true"></div>
+            <div class="planet-title-wrap">
+              <h3>금성</h3>
+              <span class="planet-en">VENUS · 2ND PLANET</span>
+            </div>
+            <span class="quiz-trigger-chip">금성 문제 ↗</span>
+          </div>
+          <p class="solar-block-desc">
+            지구와 크기가 비슷하지만 96% 이상이 이산화탄소인 두꺼운 대기로 인해 강한 온실 효과가 일어나 표면 온도가 약 465℃에 달합니다. 역행 자전을 합니다.
+          </p>
+          <div class="planet-stats">
+            <div class="planet-stat"><span>평균 거리</span><strong>0.72 AU</strong></div>
+            <div class="planet-stat"><span>공전 주기</span><strong>225일</strong></div>
+            <div class="planet-stat"><span>위성 수</span><strong>0개</strong></div>
+            <div class="planet-stat"><span>평균 밀도</span><strong>5.24 g/cm³</strong></div>
+          </div>
+        </article>
+
+        <!-- Row 2 - Col 1: 지구 -->
+        <article
+          class="solar-block planet-clickable"
+          id="earth-quiz-trigger"
+          data-quiz-set="earth"
+          role="button"
+          tabindex="0"
+          aria-haspopup="dialog"
+          aria-controls="quiz-modal-backdrop"
+        >
+          <div class="planet-card-head">
+            <div class="planet-orb orb-earth" aria-hidden="true"></div>
+            <div class="planet-title-wrap">
+              <h3>지구</h3>
+              <span class="planet-en">EARTH · 3RD PLANET</span>
+            </div>
+            <span class="quiz-trigger-chip">지구 문제 ↗</span>
+          </div>
+          <p class="solar-block-desc">
+            태양의 생명 거주 가능 영역(골디락스 존)에 위치해 표면에 액체 상태의 물이 풍부하며, 강한 자기장과 오존층이 생명체를 우주 방사선으로부터 보호합니다.
+          </p>
+          <div class="planet-stats">
+            <div class="planet-stat"><span>평균 거리</span><strong>1.00 AU</strong></div>
+            <div class="planet-stat"><span>공전 주기</span><strong>365.25일</strong></div>
+            <div class="planet-stat"><span>위성 수</span><strong>1개 (달)</strong></div>
+            <div class="planet-stat"><span>평균 밀도</span><strong>5.51 g/cm³</strong></div>
+          </div>
+        </article>
+
+        <!-- Row 2 - Col 2: 화성 -->
+        <article
+          class="solar-block planet-clickable"
+          id="mars-quiz-trigger"
+          data-quiz-set="mars"
+          role="button"
+          tabindex="0"
+          aria-haspopup="dialog"
+          aria-controls="quiz-modal-backdrop"
+        >
+          <div class="planet-card-head">
+            <div class="planet-orb orb-mars" aria-hidden="true"></div>
+            <div class="planet-title-wrap">
+              <h3>화성</h3>
+              <span class="planet-en">MARS · 4TH PLANET</span>
+            </div>
+            <span class="quiz-trigger-chip">화성 문제 ↗</span>
+          </div>
+          <p class="solar-block-desc">
+            표면의 산화철 먼지 때문에 붉게 보이며, 과거 액체 물이 흘렀던 협곡 흔적과 태양계 최고봉인 올림푸스 화산(높이 약 21.9km)이 자리하고 있습니다.
+          </p>
+          <div class="planet-stats">
+            <div class="planet-stat"><span>평균 거리</span><strong>1.52 AU</strong></div>
+            <div class="planet-stat"><span>공전 주기</span><strong>687일</strong></div>
+            <div class="planet-stat"><span>위성 수</span><strong>2개</strong></div>
+            <div class="planet-stat"><span>평균 밀도</span><strong>3.93 g/cm³</strong></div>
+          </div>
+        </article>
+
+        <!-- Row 3 - Full Width (/1): 지구형 행성 공통 특징 -->
+        <section class="solar-block solar-block-full">
+          <div class="solar-block-head">
+            <h2>지구형 행성 공통 특징 요약</h2>
+            <span class="solar-block-tag">TERRESTRIAL · INNER PLANETS</span>
+          </div>
+          <div class="boundary-grid">
+            <article class="boundary-card">
+              <strong>단단한 암석 표면</strong>
+              <p>규산염 암석 지각과 철·니켈 중심핵으로 구성되어 있습니다.</p>
+              <span class="data-badge">ROCKY CRUST</span>
+            </article>
+            <article class="boundary-card">
+              <strong>높은 평균 밀도</strong>
+              <p>무거운 금속과 암석 비중이 높아 평균 밀도가 3.9~5.5 g/cm³입니다.</p>
+              <span class="data-badge">HIGH DENSITY</span>
+            </article>
+            <article class="boundary-card">
+              <strong>고리 없음 &amp; 적은 위성</strong>
+              <p>행성 고리가 없으며 위성 수가 0~2개로 매우 적습니다.</p>
+              <span class="data-badge">0 ~ 2 MOONS</span>
+            </article>
+            <article class="boundary-card">
+              <strong>작은 크기 &amp; 느린 자전</strong>
+              <p>목성형 행성에 비해 반지름과 질량이 작고 자전 속도가 느립니다.</p>
+              <span class="data-badge">COMPACT SIZE</span>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <!-- VIEW 3: 목성형 행성 전용 (2, 2, /1) -->
+      <section class="solar-grid-221 hidden" id="view-jovian" data-solar-view="jovian" aria-label="목성형 행성 상세">
+        <!-- Row 1 - Col 1: 목성 -->
+        <article
+          class="solar-block planet-clickable"
+          id="jupiter-quiz-trigger"
+          data-quiz-set="jupiter"
+          role="button"
+          tabindex="0"
+          aria-haspopup="dialog"
+          aria-controls="quiz-modal-backdrop"
+        >
+          <div class="planet-card-head">
+            <div class="planet-orb orb-jupiter" aria-hidden="true"></div>
+            <div class="planet-title-wrap">
+              <h3>목성</h3>
+              <span class="planet-en">JUPITER · 5TH PLANET</span>
+            </div>
+            <span class="quiz-trigger-chip">목성 문제 ↗</span>
+          </div>
+          <p class="solar-block-desc">
+            태양계에서 가장 크고 무거운 가스 행성입니다. 지구보다 큰 거대 고기압 폭풍 '대적점'이 수백 년째 유지되고 있으며 약 10시간 만에 빠르게 자전합니다.
+          </p>
+          <div class="planet-stats">
+            <div class="planet-stat"><span>평균 거리</span><strong>5.20 AU</strong></div>
+            <div class="planet-stat"><span>공전 주기</span><strong>11.86년</strong></div>
+            <div class="planet-stat"><span>대표 위성</span><strong>이오 · 유로파</strong></div>
+            <div class="planet-stat"><span>평균 밀도</span><strong>1.33 g/cm³</strong></div>
+          </div>
+        </article>
+
+        <!-- Row 1 - Col 2: 토성 -->
+        <article
+          class="solar-block planet-clickable"
+          id="saturn-quiz-trigger"
+          data-quiz-set="saturn"
+          role="button"
+          tabindex="0"
+          aria-haspopup="dialog"
+          aria-controls="quiz-modal-backdrop"
+        >
+          <div class="planet-card-head">
+            <div class="planet-orb orb-saturn" aria-hidden="true"></div>
+            <div class="planet-title-wrap">
+              <h3>토성</h3>
+              <span class="planet-en">SATURN · 6TH PLANET</span>
+            </div>
+            <span class="quiz-trigger-chip">토성 문제 ↗</span>
+          </div>
+          <p class="solar-block-desc">
+            얼음과 암석 조각으로 이루어진 화려하고 넓은 고리를 지닌 가스 행성입니다. 평균 밀도가 물보다 낮으며, 짙은 대기를 가진 위성 타이탄을 거느립니다.
+          </p>
+          <div class="planet-stats">
+            <div class="planet-stat"><span>평균 거리</span><strong>9.58 AU</strong></div>
+            <div class="planet-stat"><span>공전 주기</span><strong>29.45년</strong></div>
+            <div class="planet-stat"><span>대표 위성</span><strong>타이탄 · 엔셀라두스</strong></div>
+            <div class="planet-stat"><span>평균 밀도</span><strong>0.69 g/cm³</strong></div>
+          </div>
+        </article>
+
+        <!-- Row 2 - Col 1: 천왕성 -->
+        <article
+          class="solar-block planet-clickable"
+          id="uranus-quiz-trigger"
+          data-quiz-set="uranus"
+          role="button"
+          tabindex="0"
+          aria-haspopup="dialog"
+          aria-controls="quiz-modal-backdrop"
+        >
+          <div class="planet-card-head">
+            <div class="planet-orb orb-uranus" aria-hidden="true"></div>
+            <div class="planet-title-wrap">
+              <h3>천왕성</h3>
+              <span class="planet-en">URANUS · 7TH PLANET</span>
+            </div>
+            <span class="quiz-trigger-chip">천왕성 문제 ↗</span>
+          </div>
+          <p class="solar-block-desc">
+            자전축이 약 98도 기울어져 공전 궤도면에 거의 누운 채 굴러가듯 자전하는 얼음 거대 행성입니다. 대기 중 메테인이 붉은 빛을 흡수해 청록색으로 보입니다.
+          </p>
+          <div class="planet-stats">
+            <div class="planet-stat"><span>평균 거리</span><strong>19.2 AU</strong></div>
+            <div class="planet-stat"><span>공전 주기</span><strong>84년</strong></div>
+            <div class="planet-stat"><span>자전축 기울기</span><strong>97.8°</strong></div>
+            <div class="planet-stat"><span>평균 밀도</span><strong>1.27 g/cm³</strong></div>
+          </div>
+        </article>
+
+        <!-- Row 2 - Col 2: 해왕성 -->
+        <article
+          class="solar-block planet-clickable"
+          id="neptune-quiz-trigger"
+          data-quiz-set="neptune"
+          role="button"
+          tabindex="0"
+          aria-haspopup="dialog"
+          aria-controls="quiz-modal-backdrop"
+        >
+          <div class="planet-card-head">
+            <div class="planet-orb orb-neptune" aria-hidden="true"></div>
+            <div class="planet-title-wrap">
+              <h3>해왕성</h3>
+              <span class="planet-en">NEPTUNE · 8TH PLANET</span>
+            </div>
+            <span class="quiz-trigger-chip">해왕성 문제 ↗</span>
+          </div>
+          <p class="solar-block-desc">
+            태양계 최외곽의 얼음 거대 행성으로, 수학적 궤도 계산으로 존재가 먼저 예측된 뒤 망원경으로 발견되었습니다. 시속 2,000km에 달하는 초음속 바람이 붑니다.
+          </p>
+          <div class="planet-stats">
+            <div class="planet-stat"><span>평균 거리</span><strong>30.1 AU</strong></div>
+            <div class="planet-stat"><span>공전 주기</span><strong>164.8년</strong></div>
+            <div class="planet-stat"><span>대표 위성</span><strong>트리톤</strong></div>
+            <div class="planet-stat"><span>평균 밀도</span><strong>1.64 g/cm³</strong></div>
+          </div>
+        </article>
+
+        <!-- Row 3 - Full Width (/1): 목성형 행성 공통 특징 -->
+        <section class="solar-block solar-block-full">
+          <div class="solar-block-head">
+            <h2>목성형 행성 공통 특징 요약</h2>
+            <span class="solar-block-tag">JOVIAN · OUTER GIANT PLANETS</span>
+          </div>
+          <div class="boundary-grid">
+            <article class="boundary-card">
+              <strong>거대한 가스·얼음 대기</strong>
+              <p>수소·헬륨 가스 또는 물·암모니아·메테인 얼음층이 두껍게 덮고 있습니다.</p>
+              <span class="data-badge">GAS &amp; ICE GIANTS</span>
+            </article>
+            <article class="boundary-card">
+              <strong>낮은 평균 밀도</strong>
+              <p>가벼운 기체 비중이 커서 평균 밀도가 0.69~1.64 g/cm³로 낮습니다.</p>
+              <span class="data-badge">LOW DENSITY</span>
+            </article>
+            <article class="boundary-card">
+              <strong>고리 보유 &amp; 다수의 위성</strong>
+              <p>네 행성 모두 고리 시스템을 갖추고 있으며 수십 개 이상의 위성을 거느립니다.</p>
+              <span class="data-badge">RINGS &amp; MOONS</span>
+            </article>
+            <article class="boundary-card">
+              <strong>거대한 질량 &amp; 빠른 자전</strong>
+              <p>지구보다 훨씬 크고 무거우며 10~17시간의 빠른 자전 주기를 가집니다.</p>
+              <span class="data-badge">FAST ROTATION</span>
+            </article>
+          </div>
+        </section>
+      </section>
+    </div>
+  </div>
+
+  <!-- Centered Planet Quiz Modal Popup (Loaded from questions.csv) -->
+  <div
+    class="quiz-modal-backdrop"
+    id="quiz-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="quiz-modal-title"
+    aria-hidden="true"
+  >
+    <div class="quiz-modal">
+      <div class="quiz-modal-header">
+        <div class="sidebar-title-group">
+          <h2 id="quiz-modal-title">태양계 문제 카드</h2>
+          <p id="quiz-modal-subtitle">questions.csv에서 불러온 퀴즈를 풀어보세요</p>
+        </div>
+        <div class="quiz-modal-actions">
+          <div class="score-box">
+            <div class="score-value" id="score-display">0 / 4 정답</div>
+            <button type="button" class="reset-btn" id="reset-quiz-btn">다시 풀기</button>
+          </div>
+          <button type="button" class="modal-close-btn" id="close-modal-btn" aria-label="팝업 닫기">&times;</button>
+        </div>
+      </div>
+      <div class="quiz-modal-body">
+        <div class="quiz-progress-row">
+          <div class="quiz-progress-track">
+            <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+          </div>
+          <span class="quiz-step-label" id="quiz-step-label">1 / 4</span>
+        </div>
+        <div class="quiz-slider-viewport">
+          <div class="quiz-slider-track" id="quiz-card-list">
+            <!-- Rendered dynamically as slides from questions.csv -->
+          </div>
+        </div>
+      </div>
+      <div class="quiz-modal-footer">
+        <button type="button" class="slide-nav-btn" id="prev-slide-btn">&larr; 이전</button>
+        <div class="slide-dots" id="quiz-slide-dots" aria-label="문제 이동"></div>
+        <button type="button" class="slide-nav-btn" id="next-slide-btn">다음 문제 &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>&copy; 2026 COSMOS LAB &mdash; 태양계 탐사 아카이브</span>
+    <span>CSV QUIZ DATABASE · questions.csv</span>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
