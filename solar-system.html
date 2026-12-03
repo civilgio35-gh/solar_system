@@ -193,7 +193,7 @@
 
       <!-- VIEW 2: 지구형 행성 전용 (2, 2, /1) -->
       <section class="solar-grid-221 hidden" id="view-terrestrial" data-solar-view="terrestrial" aria-label="지구형 행성 상세">
-        <!-- Row 1 - Col 1: 수성 -->
+        <!-- Row 1 - Col 1: 수성 (클릭 시 우측 CBT 모의고사 사이드바 오픈) -->
         <article
           class="solar-block planet-clickable"
           id="mercury-quiz-trigger"
@@ -201,7 +201,7 @@
           role="button"
           tabindex="0"
           aria-haspopup="dialog"
-          aria-controls="quiz-modal-backdrop"
+          aria-controls="cbt-sidebar"
         >
           <div class="planet-card-head">
             <div class="planet-orb orb-mercury" aria-hidden="true"></div>
@@ -209,7 +209,7 @@
               <h3>수성</h3>
               <span class="planet-en">MERCURY · 1ST PLANET</span>
             </div>
-            <span class="quiz-trigger-chip">태양계 문제 ↗</span>
+            <span class="quiz-trigger-chip">CBT 모의고사 ↗</span>
           </div>
           <p class="solar-block-desc">
             태양에 가장 가까운 암석 행성입니다. 대기가 거의 없어 낮에는 430℃, 밤에는 -180℃까지 떨어지며 표면에 수많은 운석 충돌구가 보존되어 있습니다.
@@ -534,6 +534,43 @@
       </div>
     </div>
   </div>
+
+  <!-- Right Sidebar CBT Mock Exam Drawer (Triggered by clicking Mercury) -->
+  <aside
+    class="cbt-sidebar"
+    id="cbt-sidebar"
+    role="dialog"
+    aria-label="태양계 CBT 모의고사 검사창"
+    aria-hidden="true"
+  >
+    <div class="cbt-header">
+      <div class="cbt-title-wrap">
+        <span class="cbt-eyebrow">CBT MOCK EXAM</span>
+        <h2>태양계 CBT 모의고사</h2>
+      </div>
+      <div class="cbt-header-right">
+        <span class="cbt-timer" id="cbt-timer" aria-label="남은 시간">05:00</span>
+        <button type="button" class="modal-close-btn" id="cbt-close-btn" aria-label="CBT 검사창 닫기">&times;</button>
+      </div>
+    </div>
+
+    <div class="cbt-omr-strip">
+      <div class="cbt-omr-grid" id="cbt-omr-grid" aria-label="OMR 문항 번호"></div>
+      <span class="cbt-progress-text" id="cbt-progress-text">0 / 4 선택</span>
+    </div>
+
+    <div class="cbt-body" id="cbt-body">
+      <!-- Rendered dynamically by script.js -->
+    </div>
+
+    <div class="cbt-footer">
+      <div class="cbt-nav-row">
+        <button type="button" class="slide-nav-btn" id="cbt-prev-btn">&larr; 이전 문항</button>
+        <button type="button" class="slide-nav-btn" id="cbt-next-btn">다음 문항 &rarr;</button>
+      </div>
+      <button type="button" class="cbt-submit-btn" id="cbt-submit-btn">최종 제출 및 채점</button>
+    </div>
+  </aside>
 
   <footer>
     <span>&copy; 2026 COSMOS LAB &mdash; 태양계 탐사 아카이브</span>

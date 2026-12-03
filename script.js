@@ -789,6 +789,278 @@ function initSolarSystemPage() {
     });
   }
 
+  // -------------------------------------------------------
+  // Right Sidebar CBT Mock Exam (Triggered by Mercury)
+  // -------------------------------------------------------
+  const cbtSidebar = document.getElementById("cbt-sidebar");
+  const cbtCloseBtn = document.getElementById("cbt-close-btn");
+  const cbtTimerEl = document.getElementById("cbt-timer");
+  const cbtOmrGridEl = document.getElementById("cbt-omr-grid");
+  const cbtProgressEl = document.getElementById("cbt-progress-text");
+  const cbtBodyEl = document.getElementById("cbt-body");
+  const cbtPrevBtn = document.getElementById("cbt-prev-btn");
+  const cbtNextBtn = document.getElementById("cbt-next-btn");
+  const cbtSubmitBtn = document.getElementById("cbt-submit-btn");
+
+  const CBT_TOTAL_SECONDS = 300; // 5 minutes
+  let cbtRemaining = CBT_TOTAL_SECONDS;
+  let cbtTimerId = null;
+  let cbtCurrentIdx = 0;
+  let cbtSubmitted = false;
+  let cbtAnswers = {}; // { questionId: pickedIndex }
+
+  function formatMMSS(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, "0");
+    const s = String(sec % 60).padStart(2, "0");
+    return `${m}:${s}`;
+  }
+
+  function stopCbtTimer() {
+    if (cbtTimerId) {
+      clearInterval(cbtTimerId);
+      cbtTimerId = null;
+    }
+  }
+
+  function startCbtTimer() {
+    stopCbtTimer();
+    if (cbtTimerEl) cbtTimerEl.textContent = formatMMSS(cbtRemaining);
+    cbtTimerId = setInterval(() => {
+      if (cbtSubmitted) {
+        stopCbtTimer();
+        return;
+      }
+      cbtRemaining = Math.max(0, cbtRemaining - 1);
+      if (cbtTimerEl) cbtTimerEl.textContent = formatMMSS(cbtRemaining);
+      if (cbtRemaining === 0) {
+        submitCbtExam();
+      }
+    }, 1000);
+  }
+
+  function resetCbtExam() {
+    cbtAnswers = {};
+    cbtCurrentIdx = 0;
+    cbtSubmitted = false;
+    cbtRemaining = CBT_TOTAL_SECONDS;
+    renderCbtSidebar();
+    startCbtTimer();
+  }
+
+  function submitCbtExam() {
+    cbtSubmitted = true;
+    stopCbtTimer();
+    renderCbtSidebar();
+  }
+
+  function renderCbtSidebar() {
+    if (!cbtSidebar || !cbtBodyEl || !cbtOmrGridEl) return;
+    const questions = quizDataByPlanet.mercury || [];
+
+    if (csvError) {
+      cbtBodyEl.innerHTML = `<div class="quiz-card"><p class="quiz-question">${csvError}</p></div>`;
+      return;
+    }
+    if (!csvLoaded || questions.length === 0) {
+      cbtBodyEl.innerHTML = `<div class="quiz-card"><p class="quiz-question">questions.csv에서 모의고사 문항을 불러오는 중입니다...</p></div>`;
+      return;
+    }
+
+    const answeredCount = Object.keys(cbtAnswers).length;
+    if (cbtProgressEl) {
+      cbtProgressEl.textContent = cbtSubmitted
+        ? "채점 완료"
+        : `${answeredCount} / ${questions.length} 선택`;
+    }
+
+    // OMR Grid
+    cbtOmrGridEl.innerHTML = "";
+    questions.forEach((q, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cbt-omr-btn";
+      btn.textContent = String(idx + 1);
+      btn.setAttribute("aria-label", `${idx + 1}번 문항`);
+
+      if (!cbtSubmitted) {
+        if (idx === cbtCurrentIdx) btn.classList.add("current");
+        if (cbtAnswers[q.id] !== undefined) btn.classList.add("answered");
+      } else {
+        const picked = cbtAnswers[q.id];
+        if (picked === q.answer) {
+          btn.classList.add("graded-correct");
+        } else {
+          btn.classList.add("graded-wrong");
+        }
+      }
+
+      btn.addEventListener("click", () => {
+        if (cbtSubmitted) return;
+        cbtCurrentIdx = idx;
+        renderCbtSidebar();
+      });
+      cbtOmrGridEl.appendChild(btn);
+    });
+
+    // Body Content
+    if (!cbtSubmitted) {
+      const item = questions[cbtCurrentIdx];
+      const picked = cbtAnswers[item.id];
+      const optionsHtml = item.options
+        .map(
+          (opt, idx) => `
+            <button type="button" class="quiz-option cbt-option ${picked === idx ? "selected" : ""}" data-cbt-opt="${idx}">
+              <span class="option-key">${OPTION_KEYS[idx]}</span>
+              <span>${opt}</span>
+            </button>
+          `
+        )
+        .join("");
+
+      cbtBodyEl.innerHTML = `
+        <article class="quiz-card">
+          <div class="quiz-card-top">
+            <span class="quiz-num">문항 0${cbtCurrentIdx + 1} / 0${questions.length}</span>
+            <span class="quiz-badge">${item.category}</span>
+          </div>
+          <p class="quiz-question">${item.question}</p>
+          <div class="quiz-options">${optionsHtml}</div>
+        </article>
+      `;
+
+      cbtBodyEl.querySelectorAll("[data-cbt-opt]").forEach((optBtn) => {
+        optBtn.addEventListener("click", () => {
+          cbtAnswers[item.id] = Number(optBtn.dataset.cbtOpt);
+          renderCbtSidebar();
+        });
+      });
+
+      if (cbtPrevBtn) {
+        cbtPrevBtn.style.visibility = "visible";
+        cbtPrevBtn.disabled = cbtCurrentIdx === 0;
+      }
+      if (cbtNextBtn) {
+        cbtNextBtn.style.visibility = "visible";
+        cbtNextBtn.disabled = cbtCurrentIdx >= questions.length - 1;
+      }
+      if (cbtSubmitBtn) {
+        cbtSubmitBtn.textContent = `최종 제출 및 채점 (${answeredCount}/${questions.length})`;
+      }
+    } else {
+      // Graded Result + Wrong Answer Review
+      let correctCount = 0;
+      const wrongItems = [];
+      questions.forEach((q) => {
+        const picked = cbtAnswers[q.id];
+        if (picked === q.answer) {
+          correctCount++;
+        } else {
+          wrongItems.push({ q, picked });
+        }
+      });
+
+      const score100 = Math.round((correctCount / questions.length) * 100);
+      const passed = score100 >= 75;
+      const elapsedSec = CBT_TOTAL_SECONDS - cbtRemaining;
+
+      const reviewHtml =
+        wrongItems.length === 0
+          ? `<div class="perfect-review-box">틀린 문항이 없습니다! 만점으로 합격했습니다.</div>`
+          : `
+            <div class="wrong-review-section">
+              <div class="wrong-review-header">
+                <h3>오답 풀이</h3>
+                <span class="wrong-review-count">틀린 문항 ${wrongItems.length}개</span>
+              </div>
+              <div class="wrong-review-list">
+                ${wrongItems
+                  .map(({ q, picked }) => {
+                    const pickedText = picked !== undefined ? q.options[picked] : "미응답";
+                    const correctText = q.options[q.answer];
+                    return `
+                      <article class="wrong-review-item">
+                        <div class="wrong-review-q">문항 0${q.id}. ${q.question}</div>
+                        <div class="wrong-review-compare">
+                          <span class="review-chip picked-wrong">내 답안: ${pickedText}</span>
+                          <span class="review-chip correct-ans">정답: ${correctText}</span>
+                        </div>
+                        <p class="wrong-review-reason"><strong>오답 풀이:</strong> ${q.explanation}</p>
+                      </article>
+                    `;
+                  })
+                  .join("")}
+              </div>
+            </div>
+          `;
+
+      cbtBodyEl.innerHTML = `
+        <div class="cbt-result-banner">
+          <div class="cbt-result-top">
+            <span class="cbt-score-num">${score100}점 (${correctCount}/${questions.length})</span>
+            <span class="cbt-grade-badge ${passed ? "pass" : "retry"}">${passed ? "PASS" : "RETRY"}</span>
+          </div>
+          <p class="cbt-result-meta">소요 시간: ${formatMMSS(elapsedSec)} · 합격 기준 75점 이상</p>
+        </div>
+        ${reviewHtml}
+      `;
+
+      if (cbtPrevBtn) cbtPrevBtn.style.visibility = "hidden";
+      if (cbtNextBtn) cbtNextBtn.style.visibility = "hidden";
+      if (cbtSubmitBtn) cbtSubmitBtn.textContent = "모의고사 재응시 ↺";
+    }
+  }
+
+  async function openCbtSidebar() {
+    if (!cbtSidebar) return;
+    closeQuizModal();
+    cbtSidebar.classList.add("open");
+    cbtSidebar.setAttribute("aria-hidden", "false");
+
+    if (!csvLoaded) {
+      renderCbtSidebar();
+      await loadQuestionsFromCSV();
+    }
+    renderCbtSidebar();
+    if (!cbtSubmitted && !cbtTimerId) {
+      startCbtTimer();
+    }
+  }
+
+  function closeCbtSidebar() {
+    if (!cbtSidebar) return;
+    cbtSidebar.classList.remove("open");
+    cbtSidebar.setAttribute("aria-hidden", "true");
+    stopCbtTimer();
+  }
+
+  if (cbtCloseBtn) cbtCloseBtn.addEventListener("click", closeCbtSidebar);
+  if (cbtPrevBtn) {
+    cbtPrevBtn.addEventListener("click", () => {
+      if (cbtCurrentIdx > 0) {
+        cbtCurrentIdx--;
+        renderCbtSidebar();
+      }
+    });
+  }
+  if (cbtNextBtn) {
+    cbtNextBtn.addEventListener("click", () => {
+      const total = (quizDataByPlanet.mercury || []).length;
+      if (cbtCurrentIdx < total - 1) {
+        cbtCurrentIdx++;
+        renderCbtSidebar();
+      }
+    });
+  }
+  if (cbtSubmitBtn) {
+    cbtSubmitBtn.addEventListener("click", () => {
+      if (cbtSubmitted) {
+        resetCbtExam();
+      } else {
+        submitCbtExam();
+      }
+    });
+  }
+
   quizTriggers.forEach((trigger) => {
     const quizKey = trigger.dataset.quizSet;
     const handleOpen = () => {
@@ -797,7 +1069,10 @@ function initSolarSystemPage() {
         trigger.classList.remove("sfx-pulse");
         void trigger.offsetWidth;
         trigger.classList.add("sfx-pulse");
+        openCbtSidebar();
+        return;
       }
+      closeCbtSidebar();
       openQuizModal(quizKey);
     };
     trigger.addEventListener("click", handleOpen);
@@ -816,6 +1091,10 @@ function initSolarSystemPage() {
     }
   });
   document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && cbtSidebar && cbtSidebar.classList.contains("open")) {
+      closeCbtSidebar();
+      return;
+    }
     if (!modalBackdrop.classList.contains("open")) return;
     if (e.key === "Escape") {
       closeQuizModal();
